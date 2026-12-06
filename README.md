@@ -1,4 +1,4 @@
-# Mosaic Bond
+# LexiBody
 
 A free, private nutrition and body-health web app (PWA). All data stays on your device.
 

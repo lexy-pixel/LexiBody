@@ -1,4 +1,4 @@
-// Mosaic Bond unit conversions. Everything is stored in metric; these convert for display/input only.
+// LexiBody unit conversions. Everything is stored in metric; these convert for display/input only.
 export const OZ=28.349523125,LB=0.45359237,IN=2.54,FLOZ=29.5735295625,CUP=236.5882365,MI=1.609344,KJ=4.184;
 export const PRESETS={us:{food:'g',vol:'cup',wt:'lb',ht:'ftin',temp:'F',hyd:'floz',dist:'mi',energy:'kcal'},metric:{food:'g',vol:'mL',wt:'kg',ht:'cm',temp:'C',hyd:'mL',dist:'km',energy:'kcal'}};
 export const OPTS={food:[['g','g'],['oz','oz']],vol:[['mL','mL'],['floz','fl oz'],['cup','cups']],wt:[['lb','lb'],['kg','kg']],ht:[['ftin','ft-in'],['cm','cm']],temp:[['F','°F'],['C','°C']],hyd:[['floz','fl oz'],['mL','mL'],['cup','cups']],dist:[['mi','mi'],['km','km']],energy:[['kcal','kcal'],['kJ','kJ']]};

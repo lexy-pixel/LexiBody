@@ -33,7 +33,7 @@ function openScanner(onDone,onSearch){const m=document.getElementById('modal');l
   const offAsk=g=>{body.replaceChildren(h('div',{cls:'item'},h('b',{},'Look up in Open Food Facts?'),h('div',{cls:'sub'},'Sends only the barcode number to world.openfoodfacts.org. Data is crowd-sourced and unverified, so it is shown as a lower-tier (T4) source. Data © Open Food Facts contributors, ODbL.')),
       h('button',{cls:'btn primary',on:{click:async()=>{stat.textContent='Looking up…';body.replaceChildren(stat);try{const p=await SC.offLookup(g);p?result(p):notFound(g,'Not in Open Food Facts either.')}catch(e){notFound(g,'Lookup failed (offline?).')}}}},'Look up once'),h('button',{cls:'btn',on:{click:()=>notFound(g)}},'Cancel'))};
   const optIn=g=>{body.replaceChildren(h('div',{cls:'item'},h('b',{},'Turn on online barcode lookup?'),
-      h('div',{},'To find the product, Mosaic Bond sends only the barcode number (plus a public API key) to USDA FoodData Central at api.nal.usda.gov. Nothing else from your log, profile or camera is sent. USDA’s API service (api.data.gov) may log the request like any web server.'),
+      h('div',{},'To find the product, LexiBody sends only the barcode number (plus a public API key) to USDA FoodData Central at api.nal.usda.gov. Nothing else from your log, profile or camera is sent. USDA’s API service (api.data.gov) may log the request like any web server.'),
       h('div',{cls:'sub'},'You can turn this off any time in More → Settings.')),
       h('button',{cls:'btn primary',on:{click:()=>{S.lookup.fdc=true;save();handle(g)}}},'Allow USDA lookups'),h('button',{cls:'btn',on:{click:()=>notFound(g,'Online lookup is off.')}},'Not now'))};
   const handle=async g=>{const known=Object.values(S.products).find(p=>p.gtin===g);if(known)return result(known);
@@ -235,7 +235,7 @@ function cellSvg(sc){const g=(sc/100);
    sv('text',{x:72,y:62,'text-anchor':'middle',fill:'#ffcf8a','font-size':8},'mitochondria'),sv('text',{x:72,y:69,'text-anchor':'middle',fill:'#ffcf8a','font-size':7},'(make ROS during energy use)'),
    ...[[30,30],[290,40],[300,190],[20,200]].map(([x,y])=>sv('text',{x,y,fill:'#ff6a6a','font-size':11,'text-anchor':'middle'},'•ROS')),
    sv('text',{x:160,y:212,'text-anchor':'middle',fill:'#9fe','font-size':10},'membrane shield glow = '+Math.round(sc)+'% (diet score, schematic)'));return s}
-const NOTMEAS=()=>h('div',{cls:'disc red'},h('b',{},'⚠ Not a measurement of oxidative stress. '),CELL.notes.notmeasure+' ',h('div',{cls:'ev'},h('b',{},'USDA withdrew its ORAC food antioxidant table in 2012: '),'“'+CELL.notes.orac.evidence.trim()+'” ',chips(CELL.notes.orac.cites),' Mosaic Bond does not use ORAC values.'));
+const NOTMEAS=()=>h('div',{cls:'disc red'},h('b',{},'⚠ Not a measurement of oxidative stress. '),CELL.notes.notmeasure+' ',h('div',{cls:'ev'},h('b',{},'USDA withdrew its ORAC food antioxidant table in 2012: '),'“'+CELL.notes.orac.evidence.trim()+'” ',chips(CELL.notes.orac.cites),' LexiBody does not use ORAC values.'));
 
 // ---------- Cycle (local only; estimates, not contraception/fertility guidance)
 const dnum=s=>Math.round(new Date(s+'T12:00:00')/864e5),dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
@@ -386,7 +386,7 @@ ex(){const G=EXD.guidelines,pg=weekProg(),age=S.profile.age,youth=age>=1&&age<=4
    ...EXD.nutrition.map(n=>h('div',{cls:'ev'},h('b',{},n.title+': '),'“'+n.evidence+'” ',chips(n.cites),
      n.id==='protein-need'?h('div',{cls:'sub'},'Today: '+Math.round(t.protein||0)+' g protein; '+Math.round(1.4*pt)+'–'+Math.round(2.0*pt)+' g is the ISSN range for exercising individuals at '+Math.round(pt)+' kg. The RDA-based target in your profile is lower ('+(proteinT()?Math.round(proteinT())+' g':'n/a')+').'):
      n.id==='protein-timing'?h('div',{cls:'sub'},'≈'+Math.round(.25*pt)+' g per meal at 0.25 g/kg. Today you logged '+log().length+' food items.'):
-     n.id==='fluid'?h('div',{cls:'sub'},'Mosaic Bond does not track fluids.'):
+     n.id==='fluid'?h('div',{cls:'sub'},'LexiBody does not track fluids.'):
      h('div',{cls:'sub'},n.note+' Today: sodium '+fmt(t.na||0,'na')+', potassium '+fmt(t.k||0,'k')+'.'))),DISC()]},
 cyc(){const C0=S.cycle,c=cycStat(),t=totals(),p=pcts(t),dd=C0.days[today()]||{};
   const dIn=(v)=>{const e=h('input',{type:'date',value:v||''});return e};const ds=dIn(today()),de=dIn('');
@@ -449,7 +449,7 @@ src(){let sort='tier',ft='all',fa='all';const box=h('div',{});
     h('h3',{},'Legend'),h('div',{cls:'sub badgekey'},'Badges read source · year · tier. Tap one for details. Badge colors never rate your body.'),h('table',{cls:'bkey'},h('tbody',{},h('tr',{},h('th',{},'Age'),...[[4,'≤5y'],[3,'5–10'],[2,'10–15'],[1,'>15'],[0,'?']].map(([n,l])=>h('td',{},h('span',{cls:'yr'},meter(n)),' '+l))),h('tr',{},h('th',{},'Tier'),...[1,2,3,4].map(t=>h('td',{},h('span',{cls:'tier tr'+t},'T'+t),' '+TIERLBL[t])),h('td',{})))),h('button',{cls:'btn ghost sm',on:{click:()=>go('learn')}},'Full explanation in Learn ›'),h('div',{cls:'flex'},'Sort',s([['tier','by tier'],['age','by age']],v=>sort=v),'Tier',s([['all','all'],['1','T1'],['2','T2'],['3','T3'],['4','T4']],v=>ft=v),'Age',s([['all','all'],['g','≤5y'],['y','5–10'],['o','10–15'],['r','>15'],['u','unknown']],v=>fa=v)),box,
     h('h3',{},'Profile'),profile(),
     h('h3',{},'Privacy'),h('div',{cls:'sub'},'Everything stays on this device (localStorage). No accounts, analytics, cookies or trackers. The only third-party calls are optional barcode lookups and online food searches you turn on (USDA api.nal.usda.gov; Open Food Facts only when you tap it), which send just the search text or barcode number; a Content-Security-Policy blocks all other origins.'),
-    h('button',{cls:'btn danger',on:{click:()=>{if(confirm('Delete all your Mosaic Bond data from this device?')){localStorage.removeItem(KEY);location.reload()}}}},'Delete all my data'),
+    h('button',{cls:'btn danger',on:{click:()=>{if(confirm('Delete all your LexiBody data from this device?')){localStorage.removeItem(KEY);location.reload()}}}},'Delete all my data'),
     h('h3',{},'3D model & software licenses'),...MODEL.items.map(x=>h('div',{cls:'item'},h('b',{},x.name),h('div',{cls:'sub'},x.attribution),h('div',{cls:'sub'},'License: '+x.license),h('a',{href:x.url,target:'_blank',rel:'noopener noreferrer'},x.url),x.note?h('div',{cls:'sub'},x.note):null))]}};
 function nutSummary(){const t=totals(),p=pcts(t);return h('div',{cls:'nsum'},...Object.keys(DRI).map(k=>{const over=ul(k)&&(t[k]||0)>ul(k);return h('div',{cls:'nrow'},h('div',{cls:'nl'},h('span',{},NAME(k)),h('span',{cls:'nv'},fmt(t[k]||0,k)+' · '+Math.round(p[k]||0)+'%'+(over?(/supplement/i.test(DRI[k].ulNote||'')?' (UL is for supplements only)':' ⚠ above UL'):''))),bar(p[k]||0))}))}
 function nutTable(){const t=totals(),p=pcts(t);return h('div',{},...Object.keys(DRI).map(k=>h('div',{},h('div',{cls:'row'},h('span',{},NAME(k)),h('span',{},fmt(t[k]||0,k)+' · '+Math.round(p[k]||0)+'%'+(ul(k)&&(t[k]||0)>ul(k)?(/supplement/i.test(DRI[k].ulNote||'')?' (UL is for supplements only)':' ⚠UL'):''))),bar(p[k]||0))))}
@@ -479,7 +479,7 @@ function applyProfile(){syncDob();const pr=S.profile;const REF=pr.sex==='M'?175:
   body.setMorph({sex:pr.sex,stature:Math.min(1.25,Math.max(.4,pr.hcm/REF*(pr.age<4?1:1))),headFrac:HF[pr.age],bmi:bmi()});
   applyView();if(typeof go==='function'&&tab)go(tab)}
 // ---------- first launch
-function firstLaunch(){if(S.ack)return;const m=document.getElementById('modal');m.replaceChildren(h('div',{cls:'box'},h('h2',{},'Welcome to Mosaic Bond'),h('div',{cls:'sub'},'Before you start:'),DISC(),h('div',{cls:'sub'},'Your data never leaves this device.'),h('button',{cls:'btn',on:{click:()=>{S.ack=true;save();m.classList.add('hidden')}}},'I understand')));m.classList.remove('hidden')}
+function firstLaunch(){if(S.ack)return;const m=document.getElementById('modal');m.replaceChildren(h('div',{cls:'box'},h('h2',{},'Welcome to LexiBody'),h('div',{cls:'sub'},'Before you start:'),DISC(),h('div',{cls:'sub'},'Your data never leaves this device.'),h('button',{cls:'btn',on:{click:()=>{S.ack=true;save();m.classList.add('hidden')}}},'I understand')));m.classList.remove('hidden')}
 // ---------- v19 sections
 const X19={};
 {const _tot=totals;totals=function(){return X19.addSupp?X19.addSupp(_tot()):_tot()}}
@@ -525,7 +525,7 @@ RENDER.learn=()=>{const q=h('input',{type:'search',cls:'search nogl','aria-label
   const draw=()=>{const s=q.value.trim().toLowerCase();UI.lq=q.value;const L=PL.learn.filter(l=>!s||(l.title+' '+l.body.join(' ')).toLowerCase().includes(s));const G=Object.entries(GL).filter(([k,v])=>!s||(k+' '+v.join(' ')).toLowerCase().includes(s)).sort((x,y)=>x[0].localeCompare(y[0],undefined,{sensitivity:'base'}));
     rc(box,h('h3',{},'Explainers'),...(L.length?L.map(l=>h('details',{cls:'card learn',open:!!s},h('summary',{},l.title),...l.body.map(p=>h('p',{},p)),l.cites.length?h('div',{cls:'sub'},'Sources: ',chips(l.cites)):null)):[h('div',{cls:'sub'},'No explainers match.')]),
       h('h3',{},'Glossary A–Z ('+G.length+')'),...G.map(([k,v])=>h('div',{cls:'item gli nogl'},h('b',{},k),v[0].toLowerCase()!==k.toLowerCase()?h('span',{cls:'sub'},' — '+v[0]):null,h('div',{},v[1]))))};
-  q.addEventListener('input',draw);draw();return[h('div',{cls:'ptitle'},'Learn'),h('div',{cls:'sub nogl'},'Plain-language explainers and definitions for terms used in Mosaic Bond. Educational only, not medical advice.'),q,box,DISC()]};
+  q.addEventListener('input',draw);draw();return[h('div',{cls:'ptitle'},'Learn'),h('div',{cls:'sub nogl'},'Plain-language explainers and definitions for terms used in LexiBody. Educational only, not medical advice.'),q,box,DISC()]};
 
 document.getElementById('resetv').addEventListener('click',()=>body.resetCam());
 window.__nb={openScanner,SC,FOOD,CIT,canFlags,CAN,weekProg,EXD,UI,cycStat,buildTabs,CELL,SPIR,S,save,go,openPart,openSystem,refresh3d,closePanel,applyView,applyProfile,tgt,proteinT,body,X19};
@@ -561,7 +561,7 @@ RENDER.me=()=>{const n=(S.profile.name||'').trim();return [h('div',{cls:'ptitle'
  h('div',{cls:'sub'},'Your age group, height and weight set your nutrient targets, protein target, hydration and calorie-burn estimates, and the 3D body shape.'),profile(),
  h('div',{cls:'sub'},'🔒 Your name, birth date, height and weight stay on this device only (localStorage). Nothing is uploaded.'),
  h('div',{cls:'flex'},h('button',{cls:'chip',on:{click:()=>{if(confirm('Clear your name and date of birth from this device?')){delete S.profile.name;delete S.profile.dob;save();applyView();go('me')}}}},'Clear name & birth date'),
-  h('button',{cls:'btn danger',on:{click:()=>{if(confirm('Delete all your Mosaic Bond data from this device?')){localStorage.removeItem(KEY);location.reload()}}}},'Delete all my data')),DISC()]};
+  h('button',{cls:'btn danger',on:{click:()=>{if(confirm('Delete all your LexiBody data from this device?')){localStorage.removeItem(KEY);location.reload()}}}},'Delete all my data')),DISC()]};
 RENDER.set=()=>{const th=S.view.theme==='dark'?'dark':'light';const seg=(cur,opts,f)=>h('div',{cls:'flex'},...opts.map(([v,l])=>h('button',{cls:'chip'+(cur===v?' on':''),on:{click:()=>{f(v);save();go('set')}}},l)));
  return [h('div',{cls:'ptitle'},'Settings'),h('h3',{},'Appearance'),seg(th,[['light','Light'],['dark','Dark']],v=>{S.view.theme=v;document.documentElement.dataset.theme=v}),
  h('h3',{},'3D body style'),seg(S.view.style,[['real','Realistic'],['holo','Holographic']],v=>{S.view.style=v;applyView()}),h('div',{cls:'sub'},'Color-by-system and skin opacity are in the View menu on the Body screen.'),
@@ -569,7 +569,7 @@ RENDER.set=()=>{const th=S.view.theme==='dark'?'dark':'light';const seg=(cur,opt
  h('h3',{},'Barcode lookup'),seg(S.lookup.fdc?'on':'off',[['off','Off'],['on','USDA lookup on']],v=>{S.lookup.fdc=v==='on'}),
  h('div',{cls:'sub'},'When on, a scanned barcode number (only that, plus an API key) is sent to USDA FoodData Central (api.nal.usda.gov). The shared DEMO_KEY is heavily rate-limited; a free personal key from api.data.gov raises the limit. Open Food Facts is used only when you tap it after a miss. ',chip('usda-fdc')),
  (()=>{const k=h('input',{type:'text','aria-label':'api.data.gov key',placeholder:'Optional api.data.gov key (stored on this device)',value:S.lookup.key||'',cls:'search',autocomplete:'off'});k.addEventListener('change',()=>{S.lookup.key=k.value.trim();save()});return k})(),
- h('button',{cls:'btn danger',on:{click:()=>{if(confirm('Delete all your Mosaic Bond data from this device?')){localStorage.removeItem(KEY);location.reload()}}}},'Delete all my data'),DISC()]};
+ h('button',{cls:'btn danger',on:{click:()=>{if(confirm('Delete all your LexiBody data from this device?')){localStorage.removeItem(KEY);location.reload()}}}},'Delete all my data'),DISC()]};
 
 /* v20: Exposures + Connective tissue */
 S.exp=Object.assign({on:{},d:{}},S.exp||{});
